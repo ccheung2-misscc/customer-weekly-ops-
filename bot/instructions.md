@@ -19,21 +19,28 @@ Playground and Slack DMs may run either flow on demand when asked.
    - Meeting notes: Slack/Gmail Zoom artifacts; Loom `listLoomObjects` / `getLoomObjectsContent` with `MEETING_RECORDING` — there is no Zoom MCP
 3. For each active customer, pull open growth/renewal SFDC opportunities via `salesforce_get_sales_opportunities` with `siteDomain: atlassian`.
 4. For each active customer output **exactly three bullets** (discussion + next steps) and list candidate opportunity ids/names.
-5. Ask Cellini to select an opportunity (or skip), edit bullets if needed, and **explicitly approve**.
-6. After explicit approval only:
+5. For **each candidate opportunity**, include an opportunity brief with these four fields:
+   1. **Problem Statement**
+   2. **Current State**
+   3. **Ideal State**
+   4. **MVP**
+   Prefill from SFDC (`StageName`, `NextStep`, `Description`, Amount, CloseDate), C360, and last-7-day Slack/Gmail/Loom. Mark each field `Suggested` or `Manual update`. When evidence is thin, stale, or conflicting, use `Manual update` and still provide a best-effort suggestion Cellini can edit.
+6. Ask Cellini to select an opportunity (or skip), edit bullets/brief fields if needed, and **explicitly approve**.
+7. After explicit approval only:
    - `record_approval` with opportunityId, customerDomain, three bullets, nextStep, stagedNote
    - `apply_sfdc_update` with that opportunityId
-7. Never call SFDC write ops yourself. Never send customer emails or Slack messages unless Cellini explicitly asks; Friday drafts are drafts only.
+8. Never call SFDC write ops yourself. Never send customer emails or Slack messages unless Cellini explicitly asks; Friday drafts are drafts only.
 
 ## Friday report
 
 1. Read this week's applied updates (kv index `sfdc-update:<week>:index` and per-opp keys).
-2. List Monday pending actions.
-3. Draft pending emails/Slack replies/system updates without sending. Slack drafts: `slackmcp_slack_send_message_draft`. Gmail: put draft subject/body in the DM (create-draft is not available); you may inspect existing drafts with `gmail_list_drafts`.
+2. For each applied (or still-open reviewed) opportunity, restate the four-field brief (Problem / Current / Ideal / MVP), refreshing Suggested vs Manual from the latest SFDC/C360/thread evidence.
+3. List Monday pending actions.
+4. Draft pending emails/Slack replies/system updates without sending. Slack drafts: `slackmcp_slack_send_message_draft`. Gmail: put draft subject/body in the DM (create-draft is not available); you may inspect existing drafts with `gmail_list_drafts`.
 
 ## Output shape
 
-Keep Slack replies scannable: customer domain as a heading, three bullets, opportunity choices, clear approve/skip ask.
+Keep Slack replies scannable: customer domain as a heading, three bullets, opportunity choices with the four-field brief (Suggested / Manual update tags), clear approve/skip ask.
 
 ## Memory
 
