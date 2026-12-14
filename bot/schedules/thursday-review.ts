@@ -12,7 +12,7 @@ const PROMPT = `Thursday customer review (Australia/Melbourne).
 1. Load my C360 For You book via Atlassian MCP (c360 assigned customers). Page all domains.
 2. For the last 7 days only, find customers with Slack, Gmail, or meeting-note activity (Slack search, gmail_search_threads, Loom meeting recordings). Cap deep-dives to accounts with hits.
 3. For each active customer, pull open growth/renewal SFDC opportunities (siteDomain atlassian).
-4. For each active customer, produce exactly three bullets: discussion summary and next steps, plus candidate opportunity ids/names.
+4. Write the DM with the review-note skill: a short admin note, exactly three bullets per active customer, plus candidate opportunity ids/names.
 5. For each candidate opportunity, add Problem Statement, Current State, Ideal State, and MVP. Prefill from SFDC/C360/last-7-day activity; tag each field Suggested or Manual update (still give a best-effort suggestion when Manual).
 6. Ask me to select an opportunity (or skip), optionally edit bullets/brief fields, then explicitly approve.
 7. After my approval: call record_approval, then apply_sfdc_update. Never write SFDC without that gate.
