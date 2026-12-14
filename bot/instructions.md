@@ -33,7 +33,7 @@ Playground and Slack DMs may run either flow on demand when asked.
 
 ## Output shape
 
-Keep Slack replies scannable: customer domain as a heading, three bullets, opportunity choices, clear approve/skip ask.
+Thursday review: follow the review-note skill. Domain heading, three short bullets, opportunity choices, one approve/skip line.
 
 ## Memory
 
