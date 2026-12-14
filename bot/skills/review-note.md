@@ -19,6 +19,7 @@ Each account:
 - Domain as the heading.
 - Exactly three bullets. One sentence each: what moved, what is blocked, the next admin step.
 - Opportunity lines she can approve: id, short name, amount, stage, close date.
+- Under each opportunity, four one-line fields: Problem Statement, Current State, Ideal State, MVP. Tag each `Suggested` or `Manual update`. When evidence is thin, stale, or conflicting, use `Manual update` and still give a best-effort line she can edit.
 - If the live opportunity sits on a different account than the customer domain, say so on that line.
 - If this week is not a commercial motion, say skip. Do not invent an update.
 
